@@ -2,18 +2,18 @@
 import React, { useState, useEffect } from 'react';
 import { Plus, ChevronLeft, ChevronRight, Edit, Trash2, X } from 'lucide-react';
 import { Kategori } from '@/types';
-import { useAuthStore } from '@/store/authStore';
+import { useAppStore } from '@/lib/api';
 import toast, { Toaster } from 'react-hot-toast';
 
 export default function Page() {
-    const list_kategori = useAuthStore((state) => state.list_kategori);
-    const jml_data = useAuthStore((state) => state.jml_data);
-    const loading = useAuthStore((state) => state.loading);
-    const error = useAuthStore((state) => state.error);
-    const fetchKategori = useAuthStore((state) => state.fetchKategori);
-    const addKategori = useAuthStore((state) => state.addKategori);
-    const editKategori = useAuthStore((state) => state.editKategori);
-    const deleteKategori = useAuthStore((state) => state.deleteKategori);
+    const list_kategori = useAppStore((state) => state.list_kategori || []);
+    const jml_data = useAppStore((state) => state.jml_data || 0);
+    const loading = useAppStore((state) => state.loading);
+    const error = useAppStore((state) => state.error);
+    const fetchKategori = useAppStore((state) => state.fetchKategori);
+    const addKategori = useAppStore((state) => state.addKategori);
+    const editKategori = useAppStore((state) => state.editKategori);
+    const deleteKategori = useAppStore((state) => state.deleteKategori);
 
     // paginasi
     const [page_first, setPageFirst] = useState(1);
